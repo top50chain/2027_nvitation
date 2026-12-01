@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f2ea">
 <title>으뜸50안경 2027 수주회 초대장</title>
 <meta property="og:title" content="원장님, 2027 으뜸50안경 수주회 초대장이 도착했어요!">
-<meta property="og:description" content="신제품 안경테 · 선글라스 수주회 초대장">
+<meta property="og:description" content="원장님들이 함께하는 2027 수주회에 초대합니다">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -113,6 +113,14 @@ input[type=text],input[type=tel]{width:100%;font:500 16px/1.5 "Noto Sans KR",san
 input:focus{border-color:#f3b596;background:#fff}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:14px 2px 0;cursor:pointer}
 .agree input{width:22px;height:22px;flex:none;accent-color:var(--brand);margin:1px 0 0}
+.field-msg{min-height:0;font-size:13px;font-weight:700;color:#e0482a;margin:6px 2px 0;word-break:keep-all}
+.field-msg:empty{display:none}
+input.bad{border-color:#f08a70!important;background:#fff6f3!important}
+.confirm-box{margin-top:14px;background:#fff;border:1px solid #efe6da;border-radius:22px;padding:20px 16px 16px;text-align:center;box-shadow:0 10px 24px rgba(37,42,58,.07);animation:mIn .4s var(--out)}
+.confirm-box b{display:block;font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.03em;word-break:keep-all}
+.confirm-box p{margin:6px 0 16px;font-size:15px}
+.confirm-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.confirm-btns .btn{font-size:16px;min-height:52px;padding:10px}
 .err{min-height:22px;text-align:center;color:var(--brand);font-size:14px;font-weight:700;margin-top:8px}
 .link{background:none;border:0;font:15px "Noto Sans KR",sans-serif;color:var(--muted);min-height:44px;cursor:pointer}
 .ticket{background:#fff;border:1px solid #efe6da;border-radius:22px;margin-top:14px;box-shadow:0 10px 24px rgba(37,42,58,.08);overflow:hidden}
@@ -298,7 +306,7 @@ input[type=text]:focus,input[type=tel]:focus{box-shadow:0 6px 16px #f07a451a;tra
       <div class="body">
         <span class="pill">2027 수주회 초대장</span>
         <h1>원장님, 초대장이 도착했어요!</h1>
-        <p>새로운 안경테와 선글라스를<br>가장 먼저 만나보실 수 있도록 준비했어요!</p>
+        <p>으뜸50안경이 한자리에 모이는 날이에요.<br>반가운 얼굴로 뵙고 싶어요!</p>
         
       </div>
       <div class="bottom">
@@ -314,8 +322,8 @@ input[type=text]:focus,input[type=tel]:focus{box-shadow:0 6px 16px #f07a451a;tra
         <div class="charslot"></div>
       </div>
       <div class="body">
-        <h1 id="askTitle">원장님,<br>수주회에 오실 거죠?</h1>
-        <div class="bubble" id="askSub">신상 안경테 · 선글라스가 한가득 준비돼 있어요!</div>
+        <h1 id="askTitle">원장님,<br>수주회에 참석하실 거죠?</h1>
+        <div class="bubble" id="askSub">반가운 얼굴들이 원장님을 기다리고 있어요!</div>
       </div>
       <div class="bottom">
         <div class="hint" id="hint" aria-live="polite"></div>
@@ -325,7 +333,7 @@ input[type=text]:focus,input[type=tel]:focus{box-shadow:0 6px 16px #f07a451a;tra
 
     <section class="scr" id="s-pick" data-step="2">
       <div class="body" style="padding-top:8px">
-        <h1 id="pickTitle">어느 일정으로<br>오시겠어요?</h1>
+        <h1 id="pickTitle">역시, 원장님!<br>어느 일정으로 오시겠어요?</h1>
         <p>참석하실 수주회 일정을 선택해 주세요.</p>
       </div>
       <div class="opts" id="opts"></div>
@@ -339,7 +347,8 @@ input[type=text]:focus,input[type=tel]:focus{box-shadow:0 6px 16px #f07a451a;tra
       <form id="f" novalidate>
         <div class="fbox">
           <label for="branch">지점명</label>
-          <input type="text" id="branch" maxlength="40" placeholder="예) 해운대점" autocomplete="organization">
+          <input type="text" id="branch" maxlength="40" placeholder="예) 해운대점" autocomplete="off">
+          <div class="field-msg" id="branchMsg" aria-live="polite"></div>
           <label for="name">원장님 성함</label>
           <input type="text" id="name" maxlength="20" placeholder="예) 홍길동" autocomplete="name">
           <label for="phone">연락처</label>
@@ -371,9 +380,9 @@ input[type=text]:focus,input[type=tel]:focus{box-shadow:0 6px 16px #f07a451a;tra
 <section class="scr" id="s-decline" data-step="1"><div class="hero"><div class="halo"></div><div class="charslot"></div></div><div class="body"><h1>다음에 꼭 뵐게요!</h1><p>시간 내어 초대장을 확인해 주셔서 감사합니다.</p></div><div class="bottom"><button class="btn pri" data-go="s-hello">처음으로</button></div></section>
 <section class="scr" id="s-lookup" data-step="2">
 <div class="body"><h1>사전등록<br>확인 및 변경</h1><p>등록하셨던 정보를 입력해 주세요.</p></div>
-<form id="lookupForm"><div class="fbox"><label for="lookupBranch">지점명</label><input id="lookupBranch" type="text" required placeholder="예) 해운대점"><label for="lookupPhone">연락처</label><input id="lookupPhone" type="tel" required inputmode="numeric" placeholder="010-0000-0000"></div><p class="small-note" style="text-align:center">미리보기: 현재 열린 페이지에서 등록한 테스트 정보만 확인할 수 있습니다. 실제 개인정보는 입력하지 마세요.</p><div class="err" id="lookupError" aria-live="polite"></div><div class="bottom"><button class="btn pri" type="button" id="lookupSubmit">등록 정보 확인하기</button><button class="link" type="button" data-go="s-hello">← 처음으로</button></div></form></section>
-<section class="scr" id="s-review" data-step="3"><div class="body"><h1>사전등록 정보 확인</h1><p>등록하신 일정과 정보를 확인해 주세요.</p></div><div class="ticket"><div class="th"><b id="reviewCity"></b><span>2027 수주회 사전등록</span></div><dl class="info" id="reviewInfo"></dl></div><div class="bottom"><button class="btn pri" id="editRegistration">등록 정보 변경하기</button><button class="btn secondary" id="cancelRegistration">참석 취소하기</button><button class="link" id="reviewBack">← 참석 안내 보기</button></div><p class="small-note" style="text-align:center">미리보기용이며 실제 등록 정보는 저장되지 않습니다.</p></section>
-<section class="scr" id="s-cancel" data-step="4"><div class="body"><h1>참석 취소<br>미리보기 완료</h1><p>다음 수주회에서 뵙겠습니다.</p></div><div class="bottom"><button class="btn pri" data-go="s-hello">처음으로</button></div></section>
+<form id="lookupForm"><div class="fbox"><label for="lookupBranch">지점명</label><input id="lookupBranch" type="text" required placeholder="예) 해운대점" autocomplete="off"><div class="field-msg" id="lookupBranchMsg" aria-live="polite"></div><label for="lookupPhone">연락처</label><input id="lookupPhone" type="tel" required inputmode="numeric" placeholder="010-0000-0000"></div><p class="small-note" style="text-align:center">미리보기: 현재 열린 페이지에서 등록한 테스트 정보만 확인할 수 있습니다. 실제 개인정보는 입력하지 마세요.</p><div class="err" id="lookupError" aria-live="polite"></div><div class="bottom"><button class="btn pri" type="button" id="lookupSubmit">등록 정보 확인하기</button><button class="link" type="button" data-go="s-hello">← 처음으로</button></div></form></section>
+<section class="scr" id="s-review" data-step="3"><div class="body"><h1>사전등록 정보 확인</h1><p>등록하신 일정과 정보를 확인해 주세요.</p></div><div class="ticket"><div class="th"><b id="reviewCity"></b><span>2027 수주회 사전등록</span></div><dl class="info" id="reviewInfo"></dl></div><div class="bottom" id="reviewBottom"><button class="btn pri" id="editRegistration">등록 정보 변경하기</button><button class="btn secondary" id="cancelRegistration">참석 취소하기</button><button class="link" id="reviewBack">← 참석 안내 보기</button></div><div class="confirm-box hidden" id="cancelConfirm"><b>정말 참석을 취소하시겠어요?</b><p>취소하셔도 언제든 다시 등록하실 수 있어요.</p><div class="confirm-btns"><button class="btn pri" id="cancelNo" type="button">아니요, 참석할게요</button><button class="btn ghost" id="cancelYes" type="button">네, 취소할게요</button></div></div><p class="small-note" style="text-align:center">미리보기용이며 실제 등록 정보는 저장되지 않습니다.</p></section>
+<section class="scr" id="s-cancel" data-step="4"><div class="hero"><div class="halo"></div><div class="charslot"></div></div><div class="body"><h1>아쉽네요!<br>다음에 꼭 뵐게요</h1><p>참석 취소 미리보기 완료</p></div><div class="bottom"><button class="btn pri" data-go="s-hello">처음으로</button></div></section>
   </main>
 </div>
 
@@ -411,7 +420,7 @@ input[type=text]:focus,input[type=tel]:focus{box-shadow:0 6px 16px #f07a451a;tra
   let clicks=0, runs=0, armed=false, last=0;
   const pleas = [
     ['정말요…?', '바쁘신가요, 원장님?'],
-    ['원장님… 정말 안 오세요?', '새로운 안경테와 선글라스를 준비했는데…'],
+    ['원장님… 정말 안 오세요?', '원장님 얼굴 뵙는 날만 기다렸는데…'],
     ['잠깐만요, 원장님!', '일정이 괜찮으시면 꼭 뵙고 싶어요.']
   ];
   [CRY_IMG,SAD_IMG].forEach(src=>{const i=new Image();i.src=src;});
@@ -420,11 +429,12 @@ input[type=text]:focus,input[type=tel]:focus{box-shadow:0 6px 16px #f07a451a;tra
     armed=false;clicks=0;runs=0;last=0;
     home.append(no);no.classList.remove('run','hop');home.classList.remove('armed');no.style.cssText='';no.textContent='아니오';
     yes.style.transform='';face.classList.remove('react');face.src=CHAR_IMG;
-    $('askTitle').innerHTML='원장님,<br>수주회에 오실 거죠?';
-    $('askSub').textContent='신상 안경테 · 선글라스가 한가득 준비돼 있어요!';$('hint').textContent='';
+    $('askTitle').innerHTML='원장님,<br>수주회에 참석하실 거죠?';
+    $('askSub').textContent='반가운 얼굴들이 원장님을 기다리고 있어요!';$('hint').textContent='';
   }
   function show(id){
     reset();
+    $('cancelConfirm').classList.add('hidden');$('reviewBottom').classList.remove('hidden');
     document.querySelectorAll('.opt.picked,.opt.dim').forEach(o=>o.classList.remove('picked','dim'));
     document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
     const sec=$(id),step=+sec.dataset.step;
@@ -459,7 +469,7 @@ input[type=text]:focus,input[type=tel]:focus{box-shadow:0 6px 16px #f07a451a;tra
     armed=false;home.classList.remove('armed');
     no.textContent='이번에는 어려워요';
     yes.style.transform='scale(1.12)';
-    $('hint').textContent='괜찮아요. 다음에 뵐게요!';
+    $('hint').textContent='많이 바쁘시군요…!';
   }
   no.addEventListener('click',()=>{
     if(runs>=1){show('s-decline');return;}
@@ -469,16 +479,18 @@ input[type=text]:focus,input[type=tel]:focus{box-shadow:0 6px 16px #f07a451a;tra
 
 
   let picked = null, registration = null, editing = false;
-  function setEdit(flag){editing=flag;$('pickTitle').innerHTML=flag?'변경하실 일정을<br>선택해 주세요':'어느 일정으로<br>오시겠어요?';$('formTitle').innerHTML=flag?'사전등록 정보를<br>변경해 주세요':'사전등록 정보를<br>입력해 주세요';$('submit').textContent=flag?'변경 내용 저장하기':'사전등록하기';}
+  function setEdit(flag){editing=flag;$('pickTitle').innerHTML=flag?'변경하실 일정을<br>선택해 주세요':'역시, 원장님!<br>어느 일정으로 오시겠어요?';$('formTitle').innerHTML=flag?'사전등록 정보를<br>변경해 주세요':'사전등록 정보를<br>입력해 주세요';$('submit').textContent=flag?'변경 내용 저장하기':'사전등록하기';}
   function review(){if(!registration || registration.status==='cancelled'){show('s-lookup');return;}const ev=EVENTS.find(x=>x.id===registration.eventId);$('reviewCity').textContent=ev.city+' 수주회';$('reviewInfo').replaceChildren(...[['지점명',registration.branch],['성함',registration.name],['연락처',registration.phone],['일시',ev.date+'\n'+ev.time],['장소',ev.place+'\n'+ev.hall]].map(([k,v])=>{const r=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;r.append(dt,dd);return r;}));show('s-review');}
-  $('newRegistration').addEventListener('click',()=>{setEdit(false);if(registration&&registration.status!=='cancelled'){review();return;}['branch','name','phone'].forEach(k=>$(k).value='');show('s-ask');});
+  $('newRegistration').addEventListener('click',()=>{setEdit(false);if(registration&&registration.status!=='cancelled'){review();return;}['branch','name','phone'].forEach(k=>$(k).value='');$('branch').classList.remove('bad');$('branchMsg').textContent='';show('s-ask');});
   $('checkRegistration').addEventListener('click',()=>{if(registration&&registration.status!=='cancelled')review();else{$('lookupError').textContent='';show('s-lookup');}});
-  const lookup=e=>{if(e)e.preventDefault();if(registration&&registration.status!=='cancelled'&&registration.branch===$('lookupBranch').value.trim()&&registration.phone.replace(/\D/g,'')===$('lookupPhone').value.replace(/\D/g,'')){review();}else $('lookupError').textContent='현재 미리보기에서 확인할 수 있는 등록 정보가 없습니다.';};
+  const lookup=e=>{if(e)e.preventDefault();const lbp=branchProblem($('lookupBranch').value);if(lbp){$('lookupError').textContent=lbp;return;}$('lookupBranch').value=cleanBranch($('lookupBranch').value);if(registration&&registration.status!=='cancelled'&&registration.branch===cleanBranch($('lookupBranch').value)&&registration.phone.replace(/\D/g,'')===$('lookupPhone').value.replace(/\D/g,'')){review();}else $('lookupError').textContent='현재 미리보기에서 확인할 수 있는 등록 정보가 없습니다.';};
   $('lookupForm').addEventListener('submit',lookup);$('lookupSubmit').addEventListener('click',lookup);['lookupBranch','lookupPhone'].forEach(k=>$(k).addEventListener('keydown',e=>{if(e.key==='Enter')lookup(e);}));
   $('changeDone').addEventListener('click',review);
   $('editRegistration').addEventListener('click',()=>{if(!registration)return;setEdit(true);['branch','name','phone'].forEach(k=>$(k).value=registration[k]);show('s-pick');});
   $('reviewBack').addEventListener('click',()=>{if(registration){picked=EVENTS.find(x=>x.id===registration.eventId);done(registration.name);}});
-  $('cancelRegistration').addEventListener('click',()=>{const b=$('cancelRegistration');if(!registration)return;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더 누르면 참석이 취소돼요';b.classList.add('shake');setTimeout(()=>{delete b.dataset.sure;b.textContent='참석 취소하기';b.classList.remove('shake');},4000);return;}delete b.dataset.sure;b.textContent='참석 취소하기';registration.status='cancelled';show('s-cancel');});
+  $('cancelRegistration').addEventListener('click',()=>{if(!registration)return;$('reviewBottom').classList.add('hidden');$('cancelConfirm').classList.remove('hidden');$('cancelConfirm').scrollIntoView({block:'center',behavior:'smooth'});});
+  $('cancelNo').addEventListener('click',()=>{$('cancelConfirm').classList.add('hidden');$('reviewBottom').classList.remove('hidden');});
+  $('cancelYes').addEventListener('click',()=>{if(!registration)return;registration.status='cancelled';show('s-cancel');});
 
   $('opts').innerHTML = EVENTS.map(ev => `
     <button class="opt event-card" data-id="${ev.id}">
@@ -501,12 +513,42 @@ input[type=text]:focus,input[type=tel]:focus{box-shadow:0 6px 16px #f07a451a;tra
     e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3) + '-' + d.slice(3) : d.slice(0,3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
   });
 
+  /* ---------- 지점명 규칙: 브랜드명 금지 + '점'으로 끝나게 ---------- */
+  const BRAND_RE = /으뜸|안경|^50/i;
+  const BRANCH_ONLY_MSG = '지점명만 입력해 주세요 (예: 해운대점)';
+  // 공백 제거 후 끝이 '점'이 아니면 자동으로 '점'을 붙임
+  function cleanBranch(v){ v = (v||'').replace(/\s+/g,''); if(!v) return ''; return v.endsWith('점') ? v : v + '점'; }
+  // 문제가 있으면 안내 문구, 없으면 ''
+  function branchProblem(v){
+    const s = (v||'').replace(/\s+/g,'');
+    if(!s) return '지점명을 입력해 주세요';
+    if(BRAND_RE.test(s)) return BRANCH_ONLY_MSG;
+    if(s === '점') return BRANCH_ONLY_MSG;
+    return '';
+  }
+  function watchBranch(inputId, msgId){
+    const el = $(inputId), msg = $(msgId);
+    const check = () => {
+      const bad = BRAND_RE.test(el.value.replace(/\s+/g,''));
+      el.classList.toggle('bad', bad);
+      msg.textContent = bad ? BRANCH_ONLY_MSG : '';
+    };
+    el.addEventListener('input', check);
+    // 입력칸을 벗어나면 '점' 자동 완성
+    el.addEventListener('blur', () => { if(!branchProblem(el.value)) el.value = cleanBranch(el.value); check(); });
+  }
+  watchBranch('branch','branchMsg');
+  watchBranch('lookupBranch','lookupBranchMsg');
+
   const submitReg = async e => {
     if (e) e.preventDefault();
     if ($('submit').disabled) return;
-    const branch = $('branch').value.trim(), name = $('name').value.trim(), phone = $('phone').value.trim();
+    const branchRaw = $('branch').value, name = $('name').value.trim(), phone = $('phone').value.trim();
     const err = m => { $('err').textContent = m; if (m) $('err').scrollIntoView({block:'center',behavior:'smooth'}); };
-    if (!branch) return err('지점명을 입력해 주세요');
+    const bp = branchProblem(branchRaw);
+    if (bp) { $('branch').focus(); return err(bp); }
+    const branch = cleanBranch(branchRaw);
+    $('branch').value = branch;
     if (!name) return err('원장님 성함을 입력해 주세요');
     if (phone.replace(/\D/g, '').length < 10) return err('연락처를 정확히 입력해 주세요');
     err('');
